@@ -33,16 +33,14 @@
     "@eslint/js": "^10.0.1",
     "@next/eslint-plugin-next": "16.4.6",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/eslint": "^9.6.1",
     "@types/node": "^24.19.2",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "eslint": "^10.15.0",
     "eslint-config-next": "16.4.6",
     "eslint-config-prettier": "^10.1.8",
-    "eslint-import-resolver-node": "^0.4.0",
     "eslint-import-resolver-typescript": "^4.4.5",
-    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-import-x": "^4.18.1",
     "eslint-plugin-jsx-a11y": "^6.10.2",
     "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-unused-imports": "^4.4.1",
@@ -70,10 +68,10 @@
       "brace-expansion@<1.1.22": "^1.1.22",
       "picomatch@<2.3.2": "^2.3.2",
       "picomatch@>=4.0.0 <4.0.7": "^4.0.7",
-      "@babel/core@<7.29.6": "^7.29.13",
       "browserslist@<4.28.7": "^4.29.6",
       "source-map-js@<1.2.2": "^1.2.2",
-      "zod@>=4.0.0 <4.6.6": "^4.6.7"
+      "zod@>=4.0.0 <4.6.6": "^4.6.7",
+      "@babel/core@<7.29.6": "^7.29.6"
     }
   }
 }

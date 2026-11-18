@@ -2,7 +2,7 @@ import nextTypescript from "eslint-config-next/typescript";
 import js from "@eslint/js";
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import configPrettier from "eslint-config-prettier";
-import importPlugin from "eslint-plugin-import";
+import importPlugin from "eslint-plugin-import-x";
 import prettierPlugin from "eslint-plugin-prettier";
 import unusedImports from "eslint-plugin-unused-imports";
 import globals from "globals";
@@ -98,12 +98,12 @@ export default [
       "@typescript-eslint/prefer-nullish-coalescing": "warn",
       "@typescript-eslint/no-unnecessary-condition": "warn",
     },
-  }, // Import plugin with recommended rules + custom ordering (aliased to avoid redefinition)
+  }, // eslint-plugin-import-x (ESLint 10 compatible fork), aliased as "i" so it does not clash with the "import" plugin eslint-config-next registers
   {
     files: ["**/*.{ts,tsx,js,jsx}"],
     plugins: { i: importPlugin },
     settings: {
-      "import/resolver": {
+      "import-x/resolver": {
         typescript: {
           alwaysTryTypes: true,
         },
@@ -138,7 +138,7 @@ export default [
           alphabetize: { order: "asc", caseInsensitive: true },
         },
       ],
-      "i/no-unresolved": ["error", { ignore: ["^geist/"] }],
+      "i/no-unresolved": "error",
     },
   }, // JavaScript/MJS files - simpler import rules (avoids resolver issues)
   {
