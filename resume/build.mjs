@@ -19,7 +19,7 @@ marked.use({ gfm: true, breaks: false });
 const body = marked.parse(md);
 
 const css = `
-  @page { size: A4; margin: 10mm 13mm; }
+  @page { size: A4; margin: 9mm 12mm; }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
@@ -34,7 +34,7 @@ const css = `
   @media print { body { padding: 0; max-width: none; } }
 
   h1 {
-    font-size: 21pt;
+    font-size: 20pt;
     margin: 0 0 3px 0;
     text-align: center;
     letter-spacing: -0.01em;
@@ -42,7 +42,7 @@ const css = `
   /* Contact row: paragraph right after h1 */
   h1 + p {
     text-align: center;
-    margin: 0 0 8px 0;
+    margin: 0 0 7px 0;
     font-size: 9pt;
     color: #333;
   }
@@ -54,7 +54,7 @@ const css = `
     letter-spacing: 0.06em;
     border-bottom: 1px solid #111;
     padding-bottom: 2px;
-    margin: 8px 0 3px 0;
+    margin: 7px 0 3px 0;
   }
 
   h3 {
