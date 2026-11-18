@@ -1,9 +1,53 @@
-import { ArrowLeft, Calendar, User } from "lucide-react";
+import { Calendar, User } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 
-import { ArchitectureDiagram } from "../../../components/architecture-diagram";
+import authForgotPasswordImg from "~/assets/bopkit/auth_forgot_password.png";
+import authSignupImg from "~/assets/bopkit/auth_signup.png";
+import beatAudiotagSettingsImg from "~/assets/bopkit/beat_audiotag_settings.png";
+import beatCollaboratorsImg from "~/assets/bopkit/beat_collaborators.png";
+import beatMetadataImg from "~/assets/bopkit/beat_metadata.png";
+import beatPricingImg from "~/assets/bopkit/beat_pricing.png";
+import beatPublishingImg from "~/assets/bopkit/beat_publishing.png";
+import beatUploadImg from "~/assets/bopkit/beat_upload.png";
+import beatYoutubeImg from "~/assets/bopkit/beat_youtube.png";
+import buyerBeatImg from "~/assets/bopkit/buyer_beat.png";
+import buyerCartImg from "~/assets/bopkit/buyer_cart.png";
+import buyerCheckoutImg from "~/assets/bopkit/buyer_checkout.png";
+import buyerOrderImg from "~/assets/bopkit/buyer_order.png";
+import buyerOrdersImg from "~/assets/bopkit/buyer_orders.png";
+import buyerProcessingImg from "~/assets/bopkit/buyer_processing.png";
+import buyerShopImg from "~/assets/bopkit/buyer_shop.png";
+import dashboardAnalyticsImg from "~/assets/bopkit/dashboard_analytics.png";
+import dashboardBeatsImg from "~/assets/bopkit/dashboard_beats.png";
+import dashboardCollaborationsImg from "~/assets/bopkit/dashboard_collaborations.png";
+import dashboardOrderDetailImg from "~/assets/bopkit/dashboard_order_detail.png";
+import dashboardOverviewImg from "~/assets/bopkit/dashboard_overview.png";
+import dashboardSalesImg from "~/assets/bopkit/dashboard_sales.png";
+import emailExampleImg from "~/assets/bopkit/email_example.png";
+import landingFeaturesImg from "~/assets/bopkit/landing_features.png";
+import landingFooterImg from "~/assets/bopkit/landing_footer.png";
+import landingHeroImg from "~/assets/bopkit/landing_hero.png";
+import landingLicensingImg from "~/assets/bopkit/landing_licensing.png";
+import landingPricingImg from "~/assets/bopkit/landing_pricing.png";
+import landingPricingpageImg from "~/assets/bopkit/landing_pricingpage.png";
+import landingRoadmapImg from "~/assets/bopkit/landing_roadmap.png";
+import landingShowcaseImg from "~/assets/bopkit/landing_showcase.png";
+import mobileDashboardImg from "~/assets/bopkit/mobile_dashboard.png";
+import mobileShopImg from "~/assets/bopkit/mobile_shop.png";
+import onboardingChecklistImg from "~/assets/bopkit/onboarding_checklist.png";
+import onboardingPaypalImg from "~/assets/bopkit/onboarding_paypal.png";
+import onboardingUsernameImg from "~/assets/bopkit/onboarding_username.png";
+import shopCustomizeImg from "~/assets/bopkit/shop_customize.png";
+import shopExampleImg from "~/assets/bopkit/shop_example.png";
+import shopProfileImg from "~/assets/bopkit/shop_profile.png";
+import statusImg from "~/assets/bopkit/status.png";
+import { ArchitectureDiagram } from "~/components/architecture-diagram";
+import { BackLink } from "~/components/back-link";
+import { ThemeToggle } from "~/components/theme-toggle";
+import { bopkitTagline, projectsHref } from "~/content/site";
+import { cn } from "~/lib/utils";
 
 const bopkitDescription =
   "A deep dive into building Bopkit, a multi-tenant SaaS beat selling platform with multi-party payments, audio processing, and durable workflows.";
@@ -66,16 +110,67 @@ function ExtLink({
   );
 }
 
+const screenshotSizes = {
+  full: {
+    className: "w-full",
+    sizes: "(min-width: 672px) 624px, calc(100vw - 32px)",
+  },
+  sm: {
+    className: "w-full max-w-xs sm:max-w-sm",
+    sizes: "(min-width: 640px) 384px, min(320px, 100vw)",
+  },
+  md: {
+    className: "w-full max-w-sm sm:max-w-md",
+    sizes: "(min-width: 640px) 448px, min(384px, 100vw)",
+  },
+  lg: {
+    className: "w-full max-w-md sm:max-w-lg",
+    sizes: "(min-width: 640px) 512px, min(448px, 100vw)",
+  },
+  phone: {
+    className: "w-full max-w-[220px]",
+    sizes: "(min-width: 640px) 220px, 45vw",
+  },
+};
+
+function Screenshot({
+  src,
+  alt,
+  size = "full",
+}: {
+  src: StaticImageData;
+  alt: string;
+  size?: keyof typeof screenshotSizes;
+}) {
+  const preset = screenshotSizes[size];
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      sizes={preset.sizes}
+      className={cn(
+        "border-border dark:border-foreground/10 rounded-lg border",
+        preset.className,
+      )}
+    />
+  );
+}
+
+function Code({ children }: { children: React.ReactNode }) {
+  return (
+    <code className="bg-muted text-foreground rounded px-1 py-0.5 font-mono text-[0.875em]">
+      {children}
+    </code>
+  );
+}
+
 export default function BopkitCaseStudy() {
   return (
     <article className="w-full space-y-10">
-      <Link
-        href="/"
-        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm font-medium transition-colors"
-      >
-        <ArrowLeft className="size-3.5" />
-        <span>Back</span>
-      </Link>
+      <div className="flex items-center justify-between">
+        <BackLink href={projectsHref}>Back</BackLink>
+        <ThemeToggle />
+      </div>
 
       {/* Header */}
       <header className="space-y-4">
@@ -84,8 +179,7 @@ export default function BopkitCaseStudy() {
             Bopkit
           </h1>
           <p className="text-foreground/80 text-base leading-7 sm:text-lg">
-            How I solo-built a full-stack beat selling platform for music
-            producers from the ground up.
+            {bopkitTagline}
           </p>
         </div>
 
@@ -136,12 +230,12 @@ export default function BopkitCaseStudy() {
         <h2 className="text-foreground text-xl font-semibold tracking-tight sm:text-2xl">
           Table of Contents
         </h2>
-        <ol className="list-inside list-decimal space-y-1.5">
+        <ol className="marker:text-muted-foreground list-outside list-decimal space-y-1.5 pl-5 text-sm">
           {tableOfContents.map(item => (
             <li key={item.id}>
               <Link
                 href={`#${item.id}`}
-                className="text-muted-foreground hover:text-foreground text-sm transition-colors"
+                className="text-muted-foreground hover:text-foreground transition-colors"
               >
                 {item.label}
               </Link>
@@ -177,9 +271,9 @@ export default function BopkitCaseStudy() {
 
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Core Framework
-              </p>
+              </h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://nextjs.org">Next.js 16</ExtLink> with
@@ -199,9 +293,9 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Backend & Data
-              </p>
+              </h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://trpc.io">tRPC</ExtLink> for end-to-end
@@ -223,9 +317,9 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Authentication
-              </p>
+              </h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://www.better-auth.com">
@@ -239,7 +333,9 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">Payments</p>
+              <h4 className="text-foreground text-base font-medium">
+                Payments
+              </h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://developer.paypal.com/docs/commerce-platform/">
@@ -251,7 +347,7 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">Storage</p>
+              <h4 className="text-foreground text-base font-medium">Storage</h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://supabase.com">Supabase</ExtLink>{" "}
@@ -261,9 +357,9 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Background Jobs
-              </p>
+              </h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://www.inngest.com">Inngest</ExtLink> for
@@ -274,9 +370,9 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Audio & Video Processing
-              </p>
+              </h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://ffmpeg.org">FFmpeg</ExtLink> for audio
@@ -294,7 +390,7 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">Email</p>
+              <h4 className="text-foreground text-base font-medium">Email</h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://resend.com">Resend</ExtLink> for
@@ -308,7 +404,7 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">UI</p>
+              <h4 className="text-foreground text-base font-medium">UI</h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://tailwindcss.com">
@@ -334,9 +430,9 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 State & Forms
-              </p>
+              </h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://zustand.docs.pmnd.rs">Zustand</ExtLink>{" "}
@@ -357,9 +453,9 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Audio Playback
-              </p>
+              </h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://howlerjs.com">Howler.js</ExtLink> for
@@ -370,7 +466,7 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">Other</p>
+              <h4 className="text-foreground text-base font-medium">Other</h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://stuk.github.io/jszip/">JSZip</ExtLink>{" "}
@@ -384,9 +480,9 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-1.5">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Hosting & Monitoring
-              </p>
+              </h4>
               <ul className="text-foreground/80 list-inside list-disc space-y-1.5 text-base">
                 <li>
                   <ExtLink href="https://vercel.com">Vercel</ExtLink> for
@@ -460,9 +556,9 @@ export default function BopkitCaseStudy() {
 
           <div className="space-y-4">
             <div className="space-y-2">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Hero Section
-              </p>
+              </h4>
               <p className="text-foreground/80 text-base leading-7">
                 The hero leads with the headline{" "}
                 <span className="text-foreground italic">
@@ -478,22 +574,17 @@ export default function BopkitCaseStudy() {
                 should understand what Bopkit does within seconds.
               </p>
               <div className="my-6!">
-                <Image
-                  src="/bopkit/landing_hero.png"
+                <Screenshot
+                  src={landingHeroImg}
                   alt="Bopkit landing page hero section"
-                  width={1903}
-                  height={854}
-                  quality={90}
-                  sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-                  className="border-border w-full rounded-lg border"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Shops Showcase
-              </p>
+              </h4>
               <p className="text-foreground/80 text-base leading-7">
                 Titled &ldquo;Made with Bopkit,&rdquo; this section showcases
                 real producer storefronts, each with their own theme and
@@ -503,22 +594,17 @@ export default function BopkitCaseStudy() {
                 platform.
               </p>
               <div className="my-6!">
-                <Image
-                  src="/bopkit/landing_showcase.png"
+                <Screenshot
+                  src={landingShowcaseImg}
                   alt="Bopkit shops showcase showing real producer storefronts"
-                  width={1901}
-                  height={773}
-                  quality={90}
-                  sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-                  className="border-border w-full rounded-lg border"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Feature Showcases
-              </p>
+              </h4>
               <p className="text-foreground/80 text-base leading-7">
                 The homepage includes four dedicated showcase sections:
                 customization, YouTube auto-publishing, collaboration tools, and
@@ -530,22 +616,17 @@ export default function BopkitCaseStudy() {
                 personalization, each with its own video.
               </p>
               <div className="my-6!">
-                <Image
-                  src="/bopkit/landing_features.png"
+                <Screenshot
+                  src={landingFeaturesImg}
                   alt="Bopkit feature showcase section with customization options"
-                  width={1903}
-                  height={885}
-                  quality={90}
-                  sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-                  className="border-border w-full rounded-lg border"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Pricing & FAQ
-              </p>
+              </h4>
               <p className="text-foreground/80 text-base leading-7">
                 Since the platform was in early access, pricing was kept as
                 simple as possible: a flat 10% per sale with everything included
@@ -556,22 +637,18 @@ export default function BopkitCaseStudy() {
                 leave the page to find answers.
               </p>
               <div className="my-6! flex justify-center">
-                <Image
-                  src="/bopkit/landing_pricing.png"
+                <Screenshot
+                  src={landingPricingImg}
                   alt="Bopkit pricing section showing 10% fee structure"
-                  width={698}
-                  height={715}
-                  quality={90}
-                  sizes="(min-width: 640px) 384px, 100vw"
-                  className="border-border w-full max-w-xs rounded-lg border sm:max-w-sm"
+                  size="sm"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Mission & Footer
-              </p>
+              </h4>
               <p className="text-foreground/80 text-base leading-7">
                 A mission section explains why Bopkit exists and how it
                 positions itself against existing platforms in the beat selling
@@ -580,14 +657,9 @@ export default function BopkitCaseStudy() {
                 @getbopkit), legal pages, and support resources.
               </p>
               <div className="my-6!">
-                <Image
-                  src="/bopkit/landing_footer.png"
+                <Screenshot
+                  src={landingFooterImg}
                   alt="Bopkit footer with call-to-action and navigation links"
-                  width={1903}
-                  height={880}
-                  quality={90}
-                  sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-                  className="border-border w-full rounded-lg border"
                 />
               </div>
             </div>
@@ -607,9 +679,9 @@ export default function BopkitCaseStudy() {
 
           <div className="space-y-4">
             <div className="space-y-2">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Pricing Page
-              </p>
+              </h4>
               <p className="text-foreground/80 text-base leading-7">
                 A dedicated pricing page that breaks down the 10% model with a
                 concrete example: a $50 beat sale, minus the $5 Bopkit fee,
@@ -619,22 +691,17 @@ export default function BopkitCaseStudy() {
                 disputes, and currency handling.
               </p>
               <div className="my-6!">
-                <Image
-                  src="/bopkit/landing_pricingpage.png"
+                <Screenshot
+                  src={landingPricingpageImg}
                   alt="Bopkit dedicated pricing page with fee breakdown and FAQ"
-                  width={1920}
-                  height={3993}
-                  quality={90}
-                  sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-                  className="border-border w-full rounded-lg border"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Licensing Page
-              </p>
+              </h4>
               <p className="text-foreground/80 text-base leading-7">
                 Licensing is critical in the beat selling industry. Buyers need
                 to understand exactly what they can and cannot do with a
@@ -643,44 +710,34 @@ export default function BopkitCaseStudy() {
                 addressing common licensing questions.
               </p>
               <div className="my-6!">
-                <Image
-                  src="/bopkit/landing_licensing.png"
+                <Screenshot
+                  src={landingLicensingImg}
                   alt="Bopkit licensing page explaining license types and usage rights"
-                  width={1920}
-                  height={4123}
-                  quality={90}
-                  sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-                  className="border-border w-full rounded-lg border"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Roadmap Page
-              </p>
+              </h4>
               <p className="text-foreground/80 text-base leading-7">
                 A public roadmap organized into three sections: Currently
                 Building, Planned Features, and Completed Features. Users can
                 vote on planned items and submit their own feature suggestions.
               </p>
               <div className="my-6!">
-                <Image
-                  src="/bopkit/landing_roadmap.png"
+                <Screenshot
+                  src={landingRoadmapImg}
                   alt="Bopkit public roadmap with feature voting and suggestions"
-                  width={1920}
-                  height={3684}
-                  quality={90}
-                  sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-                  className="border-border w-full rounded-lg border"
                 />
               </div>
             </div>
 
             <div className="space-y-2">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Support Page
-              </p>
+              </h4>
               <p className="text-foreground/80 text-base leading-7">
                 A support hub linking to the FAQ, the public status page
                 (Upptime at status.bopkit.com), and the roadmap. It includes a
@@ -691,9 +748,9 @@ export default function BopkitCaseStudy() {
             </div>
 
             <div className="space-y-2">
-              <p className="text-foreground text-base font-medium">
+              <h4 className="text-foreground text-base font-medium">
                 Legal Pages
-              </p>
+              </h4>
               <p className="text-foreground/80 text-base leading-7">
                 Terms of Service, Privacy Policy, and Cookie Policy pages, all
                 required for a platform that handles payments and user data.
@@ -711,22 +768,17 @@ export default function BopkitCaseStudy() {
           <p className="text-foreground/80 text-base leading-7">
             To drive organic traffic, the marketing site includes programmatic
             SEO pages generated from structured data. Competitor comparison
-            pages at{" "}
-            <span className="text-foreground font-medium">/compare/[slug]</span>{" "}
-            cover both &ldquo;Bopkit vs X&rdquo; and &ldquo;X vs Y&rdquo;
-            formats. Alternative pages at{" "}
-            <span className="text-foreground font-medium">
-              /alternatives/[competitor]
-            </span>{" "}
-            target &ldquo;alternative to X&rdquo; search queries.
+            pages at <Code>/compare/[slug]</Code> cover both &ldquo;Bopkit vs
+            X&rdquo; and &ldquo;X vs Y&rdquo; formats. Alternative pages at{" "}
+            <Code>/alternatives/[competitor]</Code> target &ldquo;alternative to
+            X&rdquo; search queries.
           </p>
 
           <p className="text-foreground/80 text-base leading-7">
             Every page includes dynamic metadata (title, description, Open
             Graph, Twitter cards) generated via Next.js{" "}
-            <span className="text-foreground">generateMetadata()</span>. A
-            default OG image is generated at the Edge using Next.js{" "}
-            <span className="text-foreground">ImageResponse</span>, with dynamic
+            <Code>generateMetadata()</Code>. A default OG image is generated at
+            the Edge using Next.js <Code>ImageResponse</Code>, with dynamic
             per-shop OG images for producer storefronts. Five JSON-LD schema
             types are used across the site: BreadcrumbList, FAQPage, Product
             (for individual beats with pricing and availability), Organization,
@@ -787,14 +839,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/auth_signup.png"
+            <Screenshot
+              src={authSignupImg}
               alt="Bopkit sign-up flow: email input, password input, and check-your-email verification page"
-              width={1600}
-              height={1600}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -846,14 +893,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/auth_forgot_password.png"
+            <Screenshot
+              src={authForgotPasswordImg}
               alt="Bopkit forgot password page with email input and reset instructions"
-              width={1600}
-              height={1600}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -1000,14 +1042,10 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6! flex justify-center">
-            <Image
-              src="/bopkit/onboarding_username.png"
+            <Screenshot
+              src={onboardingUsernameImg}
               alt="Bopkit onboarding screen with username selection, live shop URL preview, and currency auto-detection"
-              width={1076}
-              height={713}
-              quality={90}
-              sizes="(min-width: 640px) 448px, 100vw"
-              className="border-border w-full max-w-sm rounded-lg border sm:max-w-md"
+              size="md"
             />
           </div>
         </div>
@@ -1056,14 +1094,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/onboarding_checklist.png"
+            <Screenshot
+              src={onboardingChecklistImg}
               alt="Bopkit getting started checklist on the producer dashboard"
-              width={1567}
-              height={557}
-              quality={90}
-              sizes="(min-width: 640px) 640px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -1095,18 +1128,12 @@ export default function BopkitCaseStudy() {
               Partner Referrals API
             </span>{" "}
             to generate a unique referral URL. The request specifies the
-            features Bopkit needs:{" "}
-            <span className="text-foreground font-medium">PAYMENT</span> for
-            processing transactions,{" "}
-            <span className="text-foreground font-medium">PARTNER_FEE</span> for
-            deducting the platform fee, and{" "}
-            <span className="text-foreground font-medium">
-              ACCESS_MERCHANT_INFORMATION
-            </span>{" "}
-            for verifying account status. The user&apos;s ID is passed as a{" "}
-            <span className="text-foreground font-medium">tracking_id</span> so
-            that when PayPal sends the completion webhook later, the system
-            knows which user it belongs to.
+            features Bopkit needs: <Code>PAYMENT</Code> for processing
+            transactions, <Code>PARTNER_FEE</Code> for deducting the platform
+            fee, and <Code>ACCESS_MERCHANT_INFORMATION</Code> for verifying
+            account status. The user&apos;s ID is passed as a{" "}
+            <Code>tracking_id</Code> so that when PayPal sends the completion
+            webhook later, the system knows which user it belongs to.
           </p>
 
           <p className="text-foreground/80 text-base leading-7">
@@ -1117,14 +1144,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/onboarding_paypal.png"
+            <Screenshot
+              src={onboardingPaypalImg}
               alt="Bopkit PayPal connection flow: connect prompt, PayPal authorization, and callback progress page"
-              width={1600}
-              height={1200}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -1140,11 +1162,9 @@ export default function BopkitCaseStudy() {
             PayPal does not confirm the onboarding synchronously. The redirect
             back to Bopkit happens immediately, but the actual confirmation
             arrives asynchronously as a{" "}
-            <span className="text-foreground font-medium">
-              MERCHANT.ONBOARDING.COMPLETED
-            </span>{" "}
-            webhook event. There is a race between the user landing on the
-            callback page and the webhook arriving.
+            <Code>MERCHANT.ONBOARDING.COMPLETED</Code> webhook event. There is a
+            race between the user landing on the callback page and the webhook
+            arriving.
           </p>
 
           <p className="text-foreground/80 text-base leading-7">
@@ -1172,13 +1192,10 @@ export default function BopkitCaseStudy() {
             confirm their email, their account could be restricted, or they
             could revoke consent through PayPal&apos;s settings. The dashboard
             continuously verifies the merchant&apos;s integration status by
-            calling PayPal&apos;s{" "}
-            <span className="text-foreground font-medium">
-              merchant-integrations
-            </span>{" "}
-            endpoint and checking three things: whether the primary email is
-            confirmed, whether the account can receive payments, and whether the
-            OAuth integration is still active.
+            calling PayPal&apos;s <Code>merchant-integrations</Code> endpoint
+            and checking three things: whether the primary email is confirmed,
+            whether the account can receive payments, and whether the OAuth
+            integration is still active.
           </p>
 
           <p className="text-foreground/80 text-base leading-7">
@@ -1186,10 +1203,7 @@ export default function BopkitCaseStudy() {
             dashboard with a specific message and action button for each state:
             not connected, email not confirmed, payments not receivable, OAuth
             missing, or verification failed. If a merchant revokes consent
-            through PayPal, a{" "}
-            <span className="text-foreground font-medium">
-              MERCHANT.PARTNER-CONSENT.REVOKED
-            </span>{" "}
+            through PayPal, a <Code>MERCHANT.PARTNER-CONSENT.REVOKED</Code>{" "}
             webhook marks the account as disconnected (keeping their PayPal IDs
             for re-onboarding) and sends a notification. Users can also manually
             disconnect their PayPal account from settings at any time.
@@ -1247,14 +1261,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/beat_upload.png"
+            <Screenshot
+              src={beatUploadImg}
               alt="Beat creation page with drag-and-drop audio upload and progress indicator"
-              width={2650}
-              height={1000}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -1286,14 +1295,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/beat_audiotag_settings.png"
+            <Screenshot
+              src={beatAudiotagSettingsImg}
               alt="Audio tag settings page showing public and custom tags, timing configuration, and tag management"
-              width={1177}
-              height={794}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
 
@@ -1338,14 +1342,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/beat_metadata.png"
+            <Screenshot
+              src={beatMetadataImg}
               alt="Beat metadata form with auto-detected BPM and key, artwork upload with cropping, and beat name input"
-              width={2000}
-              height={1000}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
 
@@ -1402,14 +1401,10 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6! flex justify-center">
-            <Image
-              src="/bopkit/beat_pricing.png"
+            <Screenshot
+              src={beatPricingImg}
               alt="Beat pricing form with MP3 and WAV license price inputs and validation"
-              width={524}
-              height={505}
-              quality={90}
-              sizes="(min-width: 640px) 384px, 100vw"
-              className="border-border w-full max-w-xs rounded-lg border sm:max-w-sm"
+              size="sm"
             />
           </div>
         </div>
@@ -1448,14 +1443,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/beat_collaborators.png"
+            <Screenshot
+              src={beatCollaboratorsImg}
               alt="Collaborator management with user search, anonymous collaborator option, and profit share percentage sliders"
-              width={2000}
-              height={750}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -1475,12 +1465,11 @@ export default function BopkitCaseStudy() {
           </p>
 
           <p className="text-foreground/80 text-base leading-7">
-            The YouTube form includes a title, a{" "}
-            <span className="text-foreground font-medium">{"{beat-id}"}</span>{" "}
+            The YouTube form includes a title, a <Code>{"{beat-id}"}</Code>{" "}
             placeholder that auto-generates a purchase link to the beat in the
             shop, tags, a visibility selector (private, unlisted, or public),
             and an optional scheduler. A{" "}
-            <span className="text-foreground fon t-medium">
+            <span className="text-foreground font-medium">
               Use tagged audio
             </span>{" "}
             toggle (shown only if the beat has a watermark configured) lets the
@@ -1490,14 +1479,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/beat_youtube.png"
+            <Screenshot
+              src={beatYoutubeImg}
               alt="YouTube settings in beat creation with account connection, title, description, tags, visibility, and scheduling options"
-              width={1696}
-              height={1476}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
 
@@ -1526,14 +1510,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/beat_publishing.png"
+            <Screenshot
+              src={beatPublishingImg}
               alt="Publishing progress panel showing step-by-step status indicators for planning, processing, saving, and YouTube upload"
-              width={1600}
-              height={700}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
 
@@ -1627,14 +1606,9 @@ export default function BopkitCaseStudy() {
         </p>
 
         <div className="my-6!">
-          <Image
-            src="/bopkit/shop_example.png"
+          <Screenshot
+            src={shopExampleImg}
             alt="Example of a producer's customized shop with beats, music player, and custom theme colors"
-            width={1600}
-            height={1600}
-            quality={90}
-            sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-            className="border-border w-full rounded-lg border"
           />
         </div>
 
@@ -1676,14 +1650,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/shop_customize.png"
+            <Screenshot
+              src={shopCustomizeImg}
               alt="Draggable shop customization dialog with color pickers floating over the shop"
-              width={1600}
-              height={1600}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -1704,14 +1673,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/shop_profile.png"
+            <Screenshot
+              src={shopProfileImg}
               alt="Edit profile dialog with avatar upload, display name, bio, and social links"
-              width={1600}
-              height={1600}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -1767,14 +1731,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/dashboard_overview.png"
+            <Screenshot
+              src={dashboardOverviewImg}
               alt="Producer dashboard overview with metric cards, quick actions, recent sales, and performance insights"
-              width={1600}
-              height={1600}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -1821,14 +1780,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/dashboard_analytics.png"
+            <Screenshot
+              src={dashboardAnalyticsImg}
               alt="Analytics page with revenue and sales charts, timeframe selector, and beat performance tables"
-              width={1600}
-              height={1600}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -1859,14 +1813,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/dashboard_sales.png"
+            <Screenshot
+              src={dashboardSalesImg}
               alt="Sales page with order table showing status badges, financial breakdown, and filtering options"
-              width={1600}
-              height={1600}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
 
@@ -1891,14 +1840,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/dashboard_order_detail.png"
+            <Screenshot
+              src={dashboardOrderDetailImg}
               alt="Order detail page showing payment overview, financial breakdown, collaborator payouts, and transaction history"
-              width={1600}
-              height={1600}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -1938,14 +1882,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/dashboard_beats.png"
+            <Screenshot
+              src={dashboardBeatsImg}
               alt="Beats management table with inline playback, pricing columns, collaborator info, and bulk actions"
-              width={1600}
-              height={1600}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -1978,14 +1917,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/dashboard_collaborations.png"
+            <Screenshot
+              src={dashboardCollaborationsImg}
               alt="Collaborations page showing beats from other producers with profit share percentages and earnings"
-              width={1600}
-              height={1600}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -2065,14 +1999,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/buyer_shop.png"
+            <Screenshot
+              src={buyerShopImg}
               alt="A producer's storefront showing the beat grid, profile section, and music player"
-              width={1902}
-              height={943}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
 
@@ -2106,14 +2035,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/buyer_beat.png"
+            <Screenshot
+              src={buyerBeatImg}
               alt="Beat detail page showing artwork, metadata, license options, and pricing"
-              width={1920}
-              height={1216}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
 
@@ -2133,12 +2057,8 @@ export default function BopkitCaseStudy() {
           <p className="text-foreground/80 text-base leading-7">
             The system also handles zero-decimal currencies like JPY and KRW
             correctly, where prices don&apos;t use decimal places, and uses the
-            browser&apos;s{" "}
-            <span className="text-foreground font-medium">
-              Intl.NumberFormat
-            </span>{" "}
-            API for proper currency symbol placement and formatting across
-            locales.
+            browser&apos;s <Code>Intl.NumberFormat</Code> API for proper
+            currency symbol placement and formatting across locales.
           </p>
         </div>
 
@@ -2167,14 +2087,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/buyer_cart.png"
+            <Screenshot
+              src={buyerCartImg}
               alt="Shopping cart showing items with license types and total"
-              width={1893}
-              height={874}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
 
@@ -2210,14 +2125,9 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6!">
-            <Image
-              src="/bopkit/buyer_checkout.png"
+            <Screenshot
+              src={buyerCheckoutImg}
               alt="Checkout page with order summary and PayPal payment button"
-              width={1920}
-              height={1095}
-              quality={90}
-              sizes="(min-width: 1280px) 848px, (min-width: 1024px) 752px, 100vw"
-              className="border-border w-full rounded-lg border"
             />
           </div>
         </div>
@@ -2240,14 +2150,10 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6! flex justify-center">
-            <Image
-              src="/bopkit/buyer_processing.png"
+            <Screenshot
+              src={buyerProcessingImg}
               alt="Order processing page showing payment confirmation states"
-              width={640}
-              height={774}
-              quality={90}
-              sizes="(min-width: 640px) 448px, 100vw"
-              className="border-border w-full max-w-sm rounded-lg border sm:max-w-md"
+              size="md"
             />
           </div>
 
@@ -2265,14 +2171,10 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6! flex justify-center">
-            <Image
-              src="/bopkit/buyer_order.png"
+            <Screenshot
+              src={buyerOrderImg}
               alt="Order detail page with download buttons and order breakdown"
-              width={982}
-              height={801}
-              quality={90}
-              sizes="(min-width: 640px) 540px, 100vw"
-              className="border-border w-full max-w-md rounded-lg border sm:max-w-lg"
+              size="lg"
             />
           </div>
 
@@ -2313,14 +2215,10 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6! flex justify-center">
-            <Image
-              src="/bopkit/buyer_orders.png"
+            <Screenshot
+              src={buyerOrdersImg}
               alt="Order history page showing past purchases with status and download links"
-              width={980}
-              height={332}
-              quality={90}
-              sizes="(min-width: 640px) 540px, 100vw"
-              className="border-border w-full max-w-md rounded-lg border sm:max-w-lg"
+              size="lg"
             />
           </div>
         </div>
@@ -2376,14 +2274,10 @@ export default function BopkitCaseStudy() {
           </p>
 
           <div className="my-6! flex justify-center">
-            <Image
-              src="/bopkit/email_example.png"
+            <Screenshot
+              src={emailExampleImg}
               alt="Example of an order confirmation email sent to a buyer"
-              width={800}
-              height={600}
-              quality={90}
-              sizes="(min-width: 640px) 540px, 100vw"
-              className="border-border w-full max-w-md rounded-lg border sm:max-w-lg"
+              size="lg"
             />
           </div>
         </div>
@@ -2548,23 +2442,15 @@ export default function BopkitCaseStudy() {
         </p>
 
         <div className="my-6! flex justify-center gap-4">
-          <Image
-            src="/bopkit/mobile_shop.png"
+          <Screenshot
+            src={mobileShopImg}
             alt="Producer shop on mobile viewport"
-            width={390}
-            height={844}
-            quality={90}
-            sizes="(min-width: 640px) 220px, 45vw"
-            className="border-border w-full max-w-[220px] rounded-lg border"
+            size="phone"
           />
-          <Image
-            src="/bopkit/mobile_dashboard.png"
+          <Screenshot
+            src={mobileDashboardImg}
             alt="Producer dashboard on mobile viewport"
-            width={390}
-            height={844}
-            quality={90}
-            sizes="(min-width: 640px) 220px, 45vw"
-            className="border-border w-full max-w-[220px] rounded-lg border"
+            size="phone"
           />
         </div>
       </section>
@@ -2590,13 +2476,11 @@ export default function BopkitCaseStudy() {
 
           <p className="text-foreground/80 text-base leading-7">
             Two primary probes serve as the system&apos;s pulse. The liveness
-            probe at{" "}
-            <span className="text-foreground font-medium">/api/healthz</span>{" "}
-            confirms the application is running and returns uptime. The
-            readiness probe at{" "}
-            <span className="text-foreground font-medium">/api/readyz</span>{" "}
-            goes further, testing database connectivity with a one-second
-            timeout and returning a degraded status if the connection fails.
+            probe at <Code>/api/healthz</Code> confirms the application is
+            running and returns uptime. The readiness probe at{" "}
+            <Code>/api/readyz</Code> goes further, testing database connectivity
+            with a one-second timeout and returning a degraded status if the
+            connection fails.
           </p>
 
           <p className="text-foreground/80 text-base leading-7">
@@ -2630,15 +2514,11 @@ export default function BopkitCaseStudy() {
             developer visibility into system health.
           </p>
 
-          <div className="my-6!">
-            <Image
-              src="/bopkit/status.png"
+          <div className="my-6! flex justify-center">
+            <Screenshot
+              src={statusImg}
               alt="Upptime status page showing health check results for all services"
-              width={1200}
-              height={800}
-              quality={90}
-              sizes="(min-width: 640px) 540px, 100vw"
-              className="border-border w-full rounded-lg border"
+              size="sm"
             />
           </div>
         </div>
@@ -2765,31 +2645,12 @@ export default function BopkitCaseStudy() {
             intervals), and a more predictable API surface. It was a less common
             choice, but it turned out to be the right one for this project.
           </p>
-
-          <p className="text-foreground/80 text-base leading-7">
-            The decision to use PayPal Commerce Platform instead of Stripe
-            Connect was a product decision, not a technical one. Stripe Connect
-            would have been significantly easier to integrate, with better
-            documentation and a more developer-friendly API. But the target
-            audience is music producers, and PayPal is the dominant payment
-            method in the beat selling space. Producers expect PayPal, and
-            buyers are comfortable paying with it. Choosing the harder
-            integration because it was the right fit for the users was a
-            trade-off I&apos;d make again, even knowing how much more complex
-            the implementation would be.
-          </p>
         </div>
       </section>
 
       <hr className="border-border" />
 
-      <Link
-        href="/"
-        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
-      >
-        <ArrowLeft className="size-3.5" />
-        <span>Back</span>
-      </Link>
+      <BackLink href={projectsHref}>Back</BackLink>
     </article>
   );
 }

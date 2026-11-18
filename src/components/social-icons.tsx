@@ -27,28 +27,34 @@ function LinkedInIcon({ className }: { className?: string }) {
   );
 }
 
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Github: SiGithub,
-  Linkedin: LinkedInIcon,
-  Youtube: SiYoutube,
-  Email: Mail,
-  Soundcloud: SiSoundcloud,
+const iconMap: Record<
+  string,
+  { Icon: React.ComponentType<{ className?: string }>; label: string }
+> = {
+  Github: { Icon: SiGithub, label: "GitHub" },
+  Linkedin: { Icon: LinkedInIcon, label: "LinkedIn" },
+  Youtube: { Icon: SiYoutube, label: "YouTube" },
+  Email: { Icon: Mail, label: "Email" },
+  Soundcloud: { Icon: SiSoundcloud, label: "SoundCloud" },
 };
 
 export default function SocialIcons({ links }: { links: SocialLink[] }) {
   return (
-    <div className="flex items-center gap-4">
-      {links.map((item, index) => {
-        const Icon = iconMap[item.title];
-        if (!Icon) return null;
+    <div className="-mx-2 flex items-center">
+      {links.map(item => {
+        const entry = iconMap[item.title];
+        if (!entry) return null;
+        const { Icon, label } = entry;
+        const isMail = item.link.startsWith("mailto:");
         return (
           <Link
-            key={index}
+            key={item.title}
             href={item.link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-            aria-label={item.title}
+            target={isMail ? undefined : "_blank"}
+            rel={isMail ? undefined : "noopener noreferrer"}
+            className="text-muted-foreground hover:text-foreground rounded-md p-2 transition-colors"
+            aria-label={`${label} (${item.username})`}
+            title={label}
           >
             <Icon className="size-6" />
           </Link>

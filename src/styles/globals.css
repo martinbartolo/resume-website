@@ -5,7 +5,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif,
     "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
   --radius-lg: var(--radius);
@@ -49,7 +49,7 @@
     --secondary: hsl(40 12% 92%);
     --secondary-foreground: hsl(200 20% 20%);
     --muted: hsl(40 10% 90%);
-    --muted-foreground: hsl(200 10% 45%);
+    --muted-foreground: hsl(200 10% 40%);
     --accent: hsl(200 15% 92%);
     --accent-foreground: hsl(200 20% 18%);
     --destructive: hsl(0 30% 42%);
@@ -103,10 +103,23 @@
     color: var(--primary-foreground);
   }
 
-  button,
-  [role="button"] {
-    cursor: pointer;
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0ms !important;
+    }
   }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: 2rem;
+  }
+
   button:not([disabled]),
   [role="button"]:not([disabled]) {
     cursor: pointer;

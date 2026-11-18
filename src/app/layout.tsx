@@ -4,7 +4,7 @@ import { Inter } from "next/font/google";
 import { ThemeProvider } from "../components/theme-provider";
 import "../styles/globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-geist-sans" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const siteUrl = "https://martinbartolo.com";
 const defaultTitle = "Martin Bartolo | Fullstack Engineer";
