@@ -95,11 +95,12 @@ The letter must:
 - Close with a direct ask for a conversation. No "I hope to hear from you".
 - Pass the style scan: no em dashes, no AI cliches.
 
-### 6. Confirm and (optionally) build
+### 6. Build and confirm
 
-Tell the user where the files were written and offer to:
+Always run `node build.mjs applications/<slug>.md` from inside `resume/` to produce the printable HTML. Do not ask first; Martin has standardised on this. If the build fails, surface the error.
 
-- Run `node build.mjs applications/<slug>.md` from inside `resume/` to produce the HTML for printing.
+Then tell the user where the resume markdown, cover letter, and HTML were written, and offer to:
+
 - Add a row to the **Applied** table in `resume/applications/log.md` once the application has actually been sent. **Only write to the log after the user confirms the application went out.** Drafted is not the same as sent. When writing the row, include date (today, YYYY-MM-DD), company, role, a short stack-fit note, channel (founder email, Greenhouse, Ashby, careers form, etc.), and status `sent, awaiting response`.
 
 ## Slug rules
