@@ -90,17 +90,11 @@
     @apply bg-background text-foreground antialiased;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition:
-      background-color 300ms ease,
-      color 300ms ease;
-  }
-
-  ::selection {
-    background-color: var(--primary);
-    color: var(--primary-foreground);
+  /* Theme changes crossfade the whole page as one snapshot (see ThemeToggle),
+     so every color, border, underline and icon moves together. */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 300ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -109,6 +103,11 @@
     *::after {
       transition-duration: 0ms !important;
     }
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
   }
 
   :focus-visible {
