@@ -1,3 +1,7 @@
+// Canonical origin. The bare domain redirects here, so metadata and the
+// sitemap point at www directly.
+export const siteUrl = "https://www.martinbartolo.com";
+
 // Tab id on the home page that lists projects; case studies link back to it.
 export const projectsTabId = "projects";
 export const projectsHref = `/?tab=${projectsTabId}`;

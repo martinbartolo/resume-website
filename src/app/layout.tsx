@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
+import { siteUrl } from "~/content/site";
+
 import { ThemeProvider } from "../components/theme-provider";
 import "../styles/globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
-const siteUrl = "https://martinbartolo.com";
 const defaultTitle = "Martin Bartolo | Fullstack Engineer";
 const defaultDescription =
   "Martin Bartolo is a fullstack engineer from Malta, shipping production web and mobile software from start to finish with TypeScript, React, Next.js, React Native, and Node.js.";
