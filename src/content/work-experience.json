@@ -3,7 +3,7 @@
     "company": "Bynario",
     "date": "Aug 2026 - Present",
     "description": [
-      "Bynario works on automated vulnerability detection and remediation. I joined as a frontend developer in August 2026, working on the platform's React frontend."
+      "Bynario finds the vulnerabilities that are actually exploitable, across applications, containers and the software supply chain, and automates the fix. I rebuilt the frontend of Precog, its exposure management platform, which ranks vulnerabilities in container images by how exposed they really are. On Atlas, its code security product, which reviews repositories and pull requests for security flaws, I redesigned the dashboard and built features end to end in its Rust API. I also built, from scratch, the internal console Bynario uses to manage customers, users and licences across both products."
     ],
     "link": "https://bynar.io/",
     "position": "Frontend Developer"
