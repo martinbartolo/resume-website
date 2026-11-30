@@ -1,0 +1,14 @@
+# pnpm settings (pnpm 11+ no longer reads the "pnpm" field of package.json)
+
+# Packages whose install scripts may run; any other package with one fails the install
+allowBuilds:
+  sharp: true
+  unrs-resolver: true
+
+# Refuse versions published less than a day ago (pnpm's default, set here so the
+# Dependabot cooldown in .github/dependabot.yml stays in step with it)
+minimumReleaseAge: 1440
+
+overrides:
+  "@types/react": 19.3.0
+  "@types/react-dom": 19.3.0
