@@ -5,7 +5,7 @@
     "title": "Bopkit"
   },
   {
-    "description": "An interactive award show platform with 250+ ceremonies hosted, 6,000+ votes cast across 4,250+ nominations in 900+ categories. Create custom categories, run real-time voting, and deliver live presentations, all from one interface.",
+    "description": "An award show app where guests vote from their phones and the winners are revealed live on a big screen. 1,200 people have voted in 200+ shows, the largest with 193 voters. Live updates run on Server-Sent Events and Postgres LISTEN/NOTIFY, load-tested with 300 voters.",
     "link": "https://www.awardbro.com",
     "title": "AwardBro"
   }
