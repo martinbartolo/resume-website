@@ -10,8 +10,8 @@ This is the personal website for Martin Bartolo, featuring my professional exper
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/en/) (v18 or newer)
-- [pnpm](https://pnpm.io/installation) (v10.5.0 or newer)
+- [Node.js](https://nodejs.org/en/) 26 (pinned in `.node-version`)
+- [pnpm](https://pnpm.io/installation) 12 (pinned in `packageManager`; pnpm switches to it automatically)
 
 ### Installation
 
