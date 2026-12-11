@@ -12,7 +12,7 @@ End-to-end workflow for evaluating a role, producing a tailored resume, and draf
 - Canonical resume lives at `resume/resume.md`. Do not edit it. Tailored copies go in `resume/applications/<slug>.md`.
 - Cover letters go in `resume/applications/<slug>-cover.md`.
 - The `resume/applications/` directory is gitignored, so per-application files stay local.
-- Memory at `~/.claude/projects/C--Users-marti-resume-website/memory/` already holds Martin's profile, applied-to list, and style rules. Read these at the start of the workflow.
+- Memory at `~/.claude/projects/C--Users-marti-dev-resume-website/memory/` already holds Martin's profile, applied-to list, and style rules. Read these at the start of the workflow.
 - HTML/PDF generation: `node build.mjs applications/<slug>.md` produces the printable HTML. Print to PDF from the browser per `resume/README.md`.
 
 ## Workflow
@@ -23,9 +23,9 @@ Run these stages in order. Stop and ask the user only at the explicit decision p
 
 Before anything else, read:
 
-- `~/.claude/projects/C--Users-marti-resume-website/memory/user_profile.md` (Martin's profile)
-- `~/.claude/projects/C--Users-marti-resume-website/memory/feedback_role_targeting.md` (targeting preferences)
-- `~/.claude/projects/C--Users-marti-resume-website/memory/feedback_writing_style.md` (style rules)
+- `~/.claude/projects/C--Users-marti-dev-resume-website/memory/user_profile.md` (Martin's profile)
+- `~/.claude/projects/C--Users-marti-dev-resume-website/memory/feedback_role_targeting.md` (targeting preferences)
+- `~/.claude/projects/C--Users-marti-dev-resume-website/memory/feedback_writing_style.md` (style rules)
 - `resume/applications/log.md` (already-applied list, passed-on list)
 - `resume/resume.md` (canonical content)
 
